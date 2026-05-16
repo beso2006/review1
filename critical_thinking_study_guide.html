@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 خطة إنقاذ - التفكير النقدي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FFB3C6;
+    --pink-deep: #FF85A1;
+    --blue: #B3D9FF;
+    --blue-deep: #5BA4CF;
+    --mint: #B3F0E0;
+    --mint-deep: #4ECBA0;
+    --yellow: #FFF0B3;
+    --yellow-deep: #F5C842;
+    --lavender: #D9B3FF;
+    --lavender-deep: #9B59B6;
+    --coral: #FFD4B3;
+    --coral-deep: #E8834A;
+    --bg: #FDF6FF;
+    --sidebar-bg: #FFF0FB;
+    --card-bg: #FFFFFF;
+    --text: #3D2B4A;
+    --text-light: #7A6080;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --shadow: 0 8px 30px rgba(180,120,200,0.12);
+    --shadow-hover: 0 12px 40px rgba(180,120,200,0.22);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Sidebar */
+  #sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--pink);
+    padding: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: -4px 0 20px rgba(255,100,150,0.1);
+  }
+
+  .sidebar-header {
+    background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+    padding: 28px 20px 20px;
+    text-align: center;
+    color: white;
+  }
+  .sidebar-header .emoji { font-size: 2.5rem; display:block; margin-bottom:8px; }
+  .sidebar-header h2 { font-size: 1.1rem; font-weight: 800; line-height:1.4; }
+  .sidebar-header p { font-size: 0.78rem; opacity:0.9; margin-top:4px; }
+
+  .sidebar-progress {
+    padding: 14px 16px;
+    background: #fff;
+    border-bottom: 2px dashed var(--pink);
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+  .progress-bar {
+    height: 8px;
+    background: #f0d0f0;
+    border-radius: 99px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-deep), var(--lavender-deep));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .nav-section { padding: 12px 8px 4px; }
+  .nav-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    padding: 0 10px 6px;
+    border-bottom: 1px solid #eeddf5;
+    margin-bottom: 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 0.87rem;
+    color: var(--text);
+    margin-bottom: 2px;
+    text-decoration: none;
+    border: 2px solid transparent;
+  }
+  .nav-item:hover { background: var(--pink); color: #5A2060; border-color: var(--pink-deep); transform: translateX(-3px); }
+  .nav-item.active { background: linear-gradient(135deg, var(--pink), var(--lavender)); font-weight: 700; border-color: var(--pink-deep); color: #4A1060; }
+  .nav-item .nav-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .nav-item .nav-badge {
+    margin-right: auto;
+    font-size: 0.65rem;
+    background: var(--pink-deep);
+    color: white;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  /* Main */
+  #main {
+    margin-right: 280px;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  /* Top bar */
+  .topbar {
+    background: white;
+    border-bottom: 3px solid var(--pink);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 20px rgba(255,100,150,0.1);
+  }
+  .topbar h1 { font-size: 1.4rem; font-weight: 800; color: var(--lavender-deep); }
+  .topbar .chapter-indicator {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    background: var(--yellow);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-weight: 600;
+    border: 2px solid var(--yellow-deep);
+  }
+
+  /* Content */
+  #content { padding: 40px; max-width: 900px; }
+
+  /* Chapter / page */
+  .chapter-page { display: none; animation: fadeSlide 0.4s ease; }
+  .chapter-page.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chapter-hero {
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-hero::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    opacity: 0.2;
+    background: white;
+  }
+  .chapter-hero .hero-emoji { font-size: 3rem; display:block; margin-bottom:10px; }
+  .chapter-hero h2 { font-size: 1.7rem; font-weight: 800; color: white; margin-bottom:6px; }
+  .chapter-hero p { color: rgba(255,255,255,0.9); font-size: 1rem; line-height:1.6; }
+
+  .hero-pink { background: linear-gradient(135deg, #FF85A1, #D63A7A); }
+  .hero-blue { background: linear-gradient(135deg, #5BA4CF, #2C5F8A); }
+  .hero-mint { background: linear-gradient(135deg, #4ECBA0, #2A7D5A); }
+  .hero-yellow { background: linear-gradient(135deg, #F5C842, #D4820A); }
+  .hero-lavender { background: linear-gradient(135deg, #9B59B6, #6C2F89); }
+  .hero-coral { background: linear-gradient(135deg, #E8834A, #A84820); }
+  .hero-teal { background: linear-gradient(135deg, #1ABC9C, #0E7A62); }
+
+  /* Section cards */
+  .section-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+  .section-card:hover { box-shadow: var(--shadow-hover); border-color: var(--pink); transform: translateY(-2px); }
+  .section-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--lavender-deep);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-card h3 .icon { font-size: 1.3rem; }
+
+  /* Accordion */
+  .accordion-wrap { margin-bottom: 14px; }
+  .accordion-trigger {
+    width: 100%;
+    text-align: right;
+    background: var(--yellow);
+    border: 2px solid var(--yellow-deep);
+    border-radius: var(--radius-sm);
+    padding: 13px 18px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.25s ease;
+  }
+  .accordion-trigger:hover { background: var(--yellow-deep); color: white; border-color: #B5940A; }
+  .accordion-trigger.open { background: var(--lavender-deep); color: white; border-color: #7A3090; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  .accordion-trigger .arrow { font-size: 0.75rem; transition: transform 0.3s ease; flex-shrink:0; }
+  .accordion-trigger.open .arrow { transform: rotate(180deg); }
+
+  .accordion-content {
+    background: #FDF0FF;
+    border: 2px solid var(--lavender-deep);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .accordion-content.open { max-height: 1000px; padding: 16px 20px; }
+
+  /* Info boxes */
+  .info-box {
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    border-right: 5px solid;
+  }
+  .info-box.pink { background: #FFF0F5; border-color: var(--pink-deep); }
+  .info-box.blue { background: #F0F7FF; border-color: var(--blue-deep); }
+  .info-box.mint { background: #F0FFF8; border-color: var(--mint-deep); }
+  .info-box.yellow { background: #FFFBF0; border-color: var(--yellow-deep); }
+  .info-box.lavender { background: #F8F0FF; border-color: var(--lavender-deep); }
+  .info-box.coral { background: #FFF5EF; border-color: var(--coral-deep); }
+
+  /* Lists */
+  .cute-list { list-style: none; padding: 0; }
+  .cute-list li {
+    padding: 7px 0 7px 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px dashed #f0d0f0;
+  }
+  .cute-list li:last-child { border-bottom: none; }
+  .cute-list li::before { content: '✿'; color: var(--pink-deep); flex-shrink: 0; margin-top: 2px; }
+
+  /* Grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin: 3px;
+  }
+  .tag-pink { background: var(--pink); color: #8A1040; }
+  .tag-blue { background: var(--blue); color: #1A4A80; }
+  .tag-mint { background: var(--mint); color: #0A5030; }
+  .tag-yellow { background: var(--yellow); color: #6A4A00; }
+  .tag-lavender { background: var(--lavender); color: #50186A; }
+
+  /* Highlight */
+  .highlight {
+    background: linear-gradient(180deg, transparent 50%, var(--yellow) 50%);
+    padding: 0 2px;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  /* Quiz */
+  .quiz-wrap {
+    background: linear-gradient(135deg, #FFF5FF, #F0F5FF);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 3px solid var(--lavender);
+    margin-top: 24px;
+  }
+  .quiz-wrap h4 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--lavender-deep);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quiz-question { margin-bottom: 20px; }
+  .quiz-question .q-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--lavender);
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-option {
+    background: white;
+    border: 2px solid #E0D0F0;
+    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: right;
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.2s ease;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .quiz-option:hover { border-color: var(--lavender-deep); background: var(--lavender); }
+  .quiz-option.correct { background: var(--mint); border-color: var(--mint-deep); color: #0A5030; font-weight: 700; }
+  .quiz-option.wrong { background: #FFE0E0; border-color: #E05050; color: #700020; font-weight: 700; }
+
+  .feedback-msg {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    display: none;
+  }
+  .feedback-msg.correct { background: var(--mint); color: #0A5030; display: block; }
+  .feedback-msg.wrong { background: #FFE0E0; color: #700020; display: block; }
+
+  /* Comparison table */
+  .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: var(--radius-sm); overflow: hidden; font-size: 0.88rem; }
+  .compare-table th { background: linear-gradient(135deg, var(--lavender-deep), var(--pink-deep)); color: white; padding: 12px 16px; font-weight: 700; }
+  .compare-table td { padding: 10px 16px; border-bottom: 1px solid #f0d0f0; vertical-align: top; }
+  .compare-table tr:nth-child(even) td { background: #FDF0FF; }
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  /* Home dashboard */
+  .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+  .dash-card {
+    border-radius: var(--radius);
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .dash-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: rgba(255,255,255,0.3);
+  }
+  .dash-card:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: var(--shadow-hover); }
+  .dash-card:hover::after { opacity: 1; }
+  .dash-card .emoji { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+  .dash-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 5px; }
+  .dash-card p { font-size: 0.75rem; opacity: 0.85; }
+
+  /* Key concept pill */
+  .key-concept {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: 4px;
+    color: #4A1060;
+    cursor: default;
+    transition: transform 0.2s;
+  }
+  .key-concept:hover { transform: scale(1.05); }
+
+  /* Tooltip-like callout */
+  .callout {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    border: 2px solid;
+    margin: 12px 0;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    position: relative;
+  }
+  .callout::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 99px;
+    color: white;
+  }
+  .callout.warning { border-color: var(--coral-deep); }
+  .callout.warning::before { background: var(--coral-deep); content: "⚠️ تنبيه"; }
+  .callout.tip { border-color: var(--mint-deep); }
+  .callout.tip::before { background: var(--mint-deep); content: "💡 نصيحة"; }
+  .callout.definition { border-color: var(--blue-deep); }
+  .callout.definition::before { background: var(--blue-deep); content: "📖 تعريف"; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f5f0ff; }
+  ::-webkit-scrollbar-thumb { background: var(--pink-deep); border-radius: 99px; }
+
+  /* Float button */
+  .float-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(180,80,200,0.4);
+    z-index: 200;
+    transition: transform 0.3s;
+    border: none;
+  }
+  .float-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+  @media (max-width: 900px) {
+    #sidebar { width: 240px; }
+    #main { margin-right: 240px; }
+    #content { padding: 20px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <span class="emoji">🧠</span>
+    <h2>التفكير النقدي<br>خطة الإنقاذ 🚀</h2>
+    <p>جامعة القاهرة · متطلب عام</p>
+  </div>
+  <div class="sidebar-progress">
+    <span id="progress-text">اضغط لتبدأ المذاكرة!</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">الرئيسية</div>
+    <a class="nav-item active" onclick="showPage('home')" href="#">
+      <span class="nav-icon">🏠</span> الصفحة الرئيسية
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">الباب الأول: الأسس والمبادئ</div>
+    <a class="nav-item" onclick="showPage('ch1')" href="#">
+      <span class="nav-icon">📌</span> الفصل الأول: تعريف وتوجهات
+      <span class="nav-badge">ف١</span>
+    </a>
+    <a class="nav-item" onclick="showPage('ch2')" href="#">
+      <span class="nav-icon">🌊</span> الفصل الثاني: صور التفكير
+      <span class="nav-badge">ف٢</span>
+    </a>
+    <a class="nav-item" onclick="showPage('ch3')" href="#">
+      <span class="nav-icon">⭐</span> الفصل الثالث: الأهمية والمتطلبات
+      <span class="nav-badge">ف٣</span>
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">الباب الثاني: تنمية المهارات</div>
+    <a class="nav-item" onclick="showPage('ch4')" href="#">
+      <span class="nav-icon">🛠️</span> الفصل الرابع: مهارات التفكير
+      <span class="nav-badge">ف٤</span>
+    </a>
+    <a class="nav-item" onclick="showPage('ch5')" href="#">
+      <span class="nav-icon">🔍</span> الفصل الخامس: حل المشكلات
+      <span class="nav-badge">ف٥</span>
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">الباب الثالث: التطبيقات</div>
+    <a class="nav-item" onclick="showPage('ch6')" href="#">
+      <span class="nav-icon">📖</span> الفصل السادس: القراءة النقدية
+      <span class="nav-badge">ف٦</span>
+    </a>
+    <a class="nav-item" onclick="showPage('ch7')" href="#">
+      <span class="nav-icon">🎭</span> الفصل السابع: المغالطات والإعلام
+      <span class="nav-badge">ف٧</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main id="main">
+  <div class="topbar">
+    <h1 id="topbar-title">🧠 التفكير النقدي - خطة الإنقاذ</h1>
+    <span class="chapter-indicator" id="chapter-indicator">الرئيسية</span>
+  </div>
+
+  <div id="content">
+
+    <!-- HOME PAGE -->
+    <div class="chapter-page active" id="page-home">
+      <div class="chapter-hero hero-lavender">
+        <span class="hero-emoji">🚀</span>
+        <h2>أهلاً في خطة الإنقاذ!</h2>
+        <p>امتحانك غداً؟ لا مشكلة! هنا كل المنهج مكثّف وجاهز 🎯 ابدأ من أي فصل واختبر نفسك!</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📚</span> الكتاب دفعة واحدة</h3>
+        <div class="info-box lavender">
+          <strong>اسم الكتاب:</strong> التفكير النقدي: أسسه وتنمية مهاراته<br>
+          <strong>الناشر:</strong> مطبعة جامعة القاهرة — إشراف: أ.د. محمد عثمان الخشت<br>
+          <strong>التنظيم:</strong> 3 أبواب · 7 فصول · ممتد من التعريف للتطبيق
+        </div>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="info-box pink"><strong>الباب الأول 📗</strong><br>الأسس والمبادئ (ف١، ف٢، ف٣)</div>
+          <div class="info-box blue"><strong>الباب الثاني 📘</strong><br>تنمية المهارات (ف٤، ف٥)</div>
+          <div class="info-box mint"><strong>الباب الثالث 📙</strong><br>التطبيقات (ف٦، ف٧)</div>
+          <div class="info-box yellow"><strong>الهدف النهائي 🎯</strong><br>تحويل التفكير النقدي لأسلوب حياة</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🗺️</span> اختر فصلك الآن</h3>
+        <div class="dashboard-grid">
+          <div class="dash-card" style="background:linear-gradient(135deg,#FFE0EB,#FFB3C6);color:#6A0030;" onclick="showPage('ch1')">
+            <span class="emoji">📌</span>
+            <h3>الفصل الأول</h3>
+            <p>التعريف والتوجهات</p>
+          </div>
+          <div class="dash-card" style="background:linear-gradient(135deg,#E0EEFF,#B3D9FF);color:#002060;" onclick="showPage('ch2')">
+            <span class="emoji">🌊</span>
+            <h3>الفصل الثاني</h3>
+            <p>صور التفكير الإنساني</p>
+          </div>
+          <div class="dash-card" style="background:linear-gradient(135deg,#E0FFF5,#B3F0E0);color:#004030;" onclick="showPage('ch3')">
+            <span class="emoji">⭐</span>
+            <h3>الفصل الثالث</h3>
+            <p>الأهمية والمتطلبات</p>
+          </div>
+          <div class="dash-card" style="background:linear-gradient(135deg,#FFF8E0,#FFF0B3);color:#604A00;" onclick="showPage('ch4')">
+            <span class="emoji">🛠️</span>
+            <h3>الفصل الرابع</h3>
+            <p>مهارات التفكير النقدي</p>
+          </div>
+          <div class="dash-card" style="background:linear-gradient(135deg,#F0E0FF,#D9B3FF);color:#500060;" onclick="showPage('ch5')">
+            <span class="emoji">🔍</span>
+            <h3>الفصل الخامس</h3>
+            <p>الحل النقدي للمشكلات</p>
+          </div>
+          <div class="dash-card" style="background:linear-gradient(135deg,#FFE8E0,#FFD4B3);color:#602000;" onclick="showPage('ch6')">
+            <span class="emoji">📖</span>
+            <h3>الفصل السادس</h3>
+            <p>القراءة والتحليل النقدي</p>
+          </div>
+          <div class="dash-card" style="background:linear-gradient(135deg,#E0FFF0,#B3F0D0);color:#003A20;" onclick="showPage('ch7')">
+            <span class="emoji">🎭</span>
+            <h3>الفصل السابع</h3>
+            <p>المغالطات والإعلام</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <div class="chapter-page" id="page-ch1">
+      <div class="chapter-hero hero-pink">
+        <span class="hero-emoji">📌</span>
+        <h2>الفصل الأول: التفكير النقدي وتوجهات دراسته وتعلمه</h2>
+        <p>التعريف · الحاجة · التوجهات الأربعة · كيف نتعلمه</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📖</span> أولاً: تعريف التفكير النقدي</h3>
+        <div class="callout definition">
+          كلمة "Critical" يونانية الأصل من <strong>Kriticos</strong> (حكم مميز) و<strong>Kriterion</strong> (المعايير).
+          وفي العربية: "نقد" = ميّز الجيد من الرديء، وأظهر المحاسن والعيوب.
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            أشهر تعريفات العلماء 👆 اكشف وامتحن نفسك
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>جون ديوي:</strong> العقل المفكر الذي يرتّب الأفكار للوصول إلى النتيجة السليمة</li>
+              <li><strong>ستيرنبرج:</strong> العمليات والاستراتيجيات الذهنية لحل المشكالت واتخاذ القرارات</li>
+              <li><strong>أنيس:</strong> تفكير تأملي معقول يركز على اتخاذ قرار بشأن ما نصدّقه وما نفعله</li>
+              <li><strong>فاسيون:</strong> حكم هادف ذو تنظيم ذاتي ينتج عنه تفسير وتحليل وتقييم واستدلال</li>
+              <li><strong>ريتشارد بول:</strong> التفكير المنضبط وذاتي التوجيه الذي يجسّد كمال التفكير</li>
+            </ul>
+            <div class="info-box mint" style="margin-top:12px;">
+              <strong>الخلاصة الذهبية 🌟:</strong> التفكير النقدي = فحص وتحليل وتقييم الأفكار المطروحة بأسلوب عقلاني موضوعي بعيداً عن الأهواء والتحيز.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">💡</span> ثانياً: الحاجة للتفكير النقدي (٦ محاور)</h3>
+        <div class="grid-2">
+          <div class="info-box pink">🏠 <strong>مواجهة مشكلات الحياة اليومية</strong><br>التمييز بين التفكير الانفعالي والعقلاني</div>
+          <div class="info-box blue">🧩 <strong>الحل الناقد والإبداعي للمشكلات</strong><br>منطقي للمشكلات التقليدية، إبداعي للجديدة</div>
+          <div class="info-box mint">🤝 <strong>المحاجاة وفضّ النزاعات</strong><br>تفنيد الحجج بالأدلة والبراهين الاستدلالية</div>
+          <div class="info-box yellow">📚 <strong>التلقي الناقد للنصوص</strong><br>القراءة النقدية والتحليل النقدي</div>
+          <div class="info-box lavender">📺 <strong>مواجهة الأساليب الدعائية والإعلامية</strong><br>التساؤل عن مصداقية الرسالة الإعلامية</div>
+          <div class="info-box coral">🏫 <strong>مواجهة مشكلاتنا التعليمية</strong><br>الخروج من التلقين إلى الفهم العميق</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🗂️</span> ثالثاً: التوجهات الأربعة لدراسة التفكير النقدي</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            🔵 التوجه الفلسفي ← اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            يركز على صفات المفكر النقدي المثالي. أبرز مفاهيمه:
+            <ul class="cute-list" style="margin-top:8px;">
+              <li><strong>النزعة الشكّية:</strong> التساؤل الدائم عن كل اعتقاد — الشك بداية المعرفة</li>
+              <li><strong>العقلانية:</strong> الاتساق + الترابط + الاكتمال في التفكير</li>
+              <li><strong>استقلال الفكر:</strong> تكوين آراء خاصة بناءً على الأدلة لا السلطة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            🟢 التوجه المنطقي ← اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            التركيز على الحجة وصحتها: يدرس الفرق بين الحجة الصحيحة والخاطئة، أنواع الحجج الاستنباطية والاستقرائية، واكتشاف المغالطات.
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            🟡 التوجه النفسي ← اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            يركز على الشخص الذي ينتج الحجة: صفاته، مهاراته، المراحل التي يمر بها. يدرس التفكير من الزاوية المعرفية، الارتقائية، العصبية، والاجتماعية.
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            🟣 التوجه التعليمي ← اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            الأكثر انتشاراً تطبيقياً. يقوم على التوجهات الثلاثة السابقة ويطبّقها في الفصل الدراسي. ثلاثة اتجاهات: <strong>عبر المناهج</strong> أو <strong>كمقرر مستقل</strong> أو <strong>مزيج بينهما</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل الأول</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. كلمة "Critical" تعني في أصلها اليوناني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) التفكير العاطفي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) حكم مميز يستند إلى المعايير</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) الرأي الشخصي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التشكيك في كل شيء</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. التوجه الذي يركز على صفات المفكر النقدي المثالي هو...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) التوجه المنطقي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) التوجه التعليمي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ج) التوجه الفلسفي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التوجه النفسي</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٣. المحاجاة تعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) حفظ المعلومات بدون فهم</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) تفنيد حجج الطرف الآخر بالأدلة والدفاع عن آرائك</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) قبول كل الآراء دون نقاش</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) الهجوم الشخصي على المعارض</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 2 -->
+    <div class="chapter-page" id="page-ch2">
+      <div class="chapter-hero hero-blue">
+        <span class="hero-emoji">🌊</span>
+        <h2>الفصل الثاني: التفكير النقدي بين صور التفكير الإنساني</h2>
+        <p>تعريف التفكير · خصائصه · مستوياته · أنماطه · أساليبه</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">💭</span> أولاً: تعريف التفكير وخصائصه</h3>
+        <div class="callout definition">
+          التفكير: عملية عقلية عليا يوظّف فيها الفرد خبراته وقدراته العقلية لاستقصاء ما يواجهه من مواقف أو مشكلات بغرض الوصول إلى نتائج وقرارات.
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            12 خاصية للتفكير الإنساني 👆 اكشف وتذكر
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li>داخلي وذاتي (يحدث داخل العقل)</li>
+              <li>يُستدل عليه من السلوك</li>
+              <li>تصوري رمزي (يعمل بالرموز)</li>
+              <li>موجَّه وهادف</li>
+              <li>عملية عقلية عليا</li>
+              <li>عالئقي (يربط بين الموضوعات)</li>
+              <li>له محددات: الزمن، الموقف، الموضوع</li>
+              <li>يتأثر بمكونات الشخصية (دوافع، انفعالات، قيم)</li>
+              <li>وظيفة تكيفية (يساعد على التوافق)</li>
+              <li>يتحرر من قيود الزمان والمكان</li>
+              <li>مهارة يمكن تعلمها (إدوارد دي بونو)</li>
+              <li>سلوك ارتقائي يزداد تعقيداً مع النمو</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📊</span> ثانياً: مستويات التفكير ونوعه</h3>
+        <div class="grid-2">
+          <div class="info-box blue">
+            <strong>📝 عمليات التفكير الأساسية (المستوى الأولي)</strong><br>
+            الحفظ، الفهم، التطبيق، المقارنة، التصنيف<br>
+            <em>(المستويات الدنيا من تصنيف بلوم)</em>
+          </div>
+          <div class="info-box lavender">
+            <strong>🧠 عمليات التفكير العليا (المستوى الأعلى)</strong><br>
+            تفسير وتحليل المعلومات بعيداً عن الحلول البسيطة<br>
+            تشمل: نقدي، إبداعي، حل مشكلات، ما وراء المعرفة
+          </div>
+        </div>
+
+        <div class="accordion-wrap" style="margin-top:14px;">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            5 أنواع من التفكير العليا 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>التفكير التأملي:</strong> النشاط العقلي عند مواجهة الموقف المشكل — عمليات: الاتجاه، التفسير، الاختيار، الاستبصار</li>
+              <li><strong>التفكير الاستدلالي:</strong> الوصول إلى نتيجة من مقدمات — <span class="tag tag-blue">استنباط: من الكل للجزء</span> <span class="tag tag-mint">استقراء: من الجزء للكل</span></li>
+              <li><strong>التفكير النقدي:</strong> يعتمد على الأسباب والنتائج للوصول إلى حكم يتفق مع المسلمات العلمية</li>
+              <li><strong>التفكير الإبداعي:</strong> ينتج شيئاً جديداً — يتطلب: طلاقة + أصالة + حساسية للمشكلات</li>
+              <li><strong>التفكير ما وراء المعرفي:</strong> التفكير في التفكير — تخطيط + مراقبة + تقييم + حكم</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🎨</span> أساليب التفكير الأربعة (بالمعنى العام)</h3>
+        <table class="compare-table">
+          <thead><tr><th>الأسلوب</th><th>المميزات</th></tr></thead>
+          <tbody>
+            <tr><td>🧙 الخرافي</td><td>سذاجة، غير منطقي، يعزو كل شيء لقوى غيبية خيالية</td></tr>
+            <tr><td>🕌 الديني</td><td>ربط الظواهر بقدرة الله، يزيد الإيمان ودوافع العمل</td></tr>
+            <tr><td>💡 الفلسفي</td><td>فهم سرّ الوجود، التأمل والتحليل المنطقي للظواهر الكلية</td></tr>
+            <tr><td>🔬 العلمي</td><td>تفسير الظواهر، استنتاجات مبنية على حقائق علمية</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">⚡</span> التفكير الفعال مقابل غير الفعال</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            نمط التفكير الفعال — اكشف المكونات
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            يشترط: <strong>أفضل المعلومات دقةً + منهجية علمية سليمة</strong><br>
+            مهاراته: تحديد المشكلة بدقة · مصادر موثوقة · البحث عن بدائل · الانفتاح · الموضوعية · تأجيل القرار إذا غابت الأدلة
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            أخطاء التفكير غير الفعال الشائعة — اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>الأسود والأبيض:</strong> رؤية كل شيء في أقصى الأطراف فقط</li>
+              <li><strong>المبالغة في التعميم:</strong> الاستنتاج من حادثة واحدة</li>
+              <li><strong>القفز إلى النتائج:</strong> استنتاج بلا دليل كافٍ</li>
+              <li><strong>التهويل والتهوين:</strong> المبالغة في الأهمية أو تصغيرها</li>
+              <li><strong>التمركز حول الذات:</strong> تفسير كل شيء من منظور شخصي</li>
+              <li><strong>المقارنة الظالمة:</strong> مقارنة نفسك بأشخاص في صفة محددة</li>
+              <li><strong>التصفية السلبية:</strong> التركيز على السلبيات وتجاهل الإيجابيات</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-box pink" style="margin-top:14px;">
+          <strong>خصائص التفكير النقدي الفعال:</strong> العقلانية · المنطقية · الثبات · العمق · الموضوعية · الشمول · الدقة والوضوح · القبول والاقتناع
+        </div>
+      </div>
+
+      <!-- QUIZ 2 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل الثاني</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. التفكير ما وراء المعرفي يعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) التفكير بشكل عشوائي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) الحفظ السريع للمعلومات</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ج) التفكير في طريقة التفكير ذاتها</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التفكير الإبداعي الحر</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. الاستقراء هو...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) الانتقال من الكل للجزء</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) ملاحظة الجزئيات لإصدار تعميمات</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) قبول الحجة دون دليل</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) الحكم السريع على الأمور</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٣. خطأ "الأسود والأبيض" في التفكير يعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, true)">أ) رؤية الأشياء في أقصى أطرافها دون خيارات وسطى</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) التفكير بالألوان</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) المبالغة في التعميم</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التركيز على السلبيات</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 3 -->
+    <div class="chapter-page" id="page-ch3">
+      <div class="chapter-hero hero-mint">
+        <span class="hero-emoji">⭐</span>
+        <h2>الفصل الثالث: التفكير النقدي - أهميته ومتطلباته وزوايا النظر إليه</h2>
+        <p>لماذا مهم؟ · المعايير السبعة · صفات المفكر النقدي · خطوات التفكير</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🎯</span> متطلبات التفكير النقدي (5 مكونات)</h3>
+        <div class="grid-2">
+          <div class="info-box blue">🧩 <strong>البنية المعرفية:</strong> معلومات + معتقدات + توجهات الفرد</div>
+          <div class="info-box pink">👁️ <strong>النظرة الشخصية:</strong> تفسير المعلومات من وجهة نظر الفرد</div>
+          <div class="info-box mint">🌍 <strong>المثيرات الخارجية:</strong> الأحداث والمواقف في البيئة</div>
+          <div class="info-box yellow">⚡ <strong>التناقض:</strong> الشعور بفجوة بين ما تعتقد وما تواجه</div>
+          <div class="info-box lavender" style="grid-column:span 2">✅ <strong>حل التناقض:</strong> إيجاد وسيلة منطقية لإزالة التناقض وإحلال معلومات أدق</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📐</span> الزاوية الأولى: معايير التفكير النقدي (7 معايير)</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            المعايير السبعة التفصيلية 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <table class="compare-table">
+              <thead><tr><th>المعيار</th><th>المقصود</th><th>أسئلة استيضاحية</th></tr></thead>
+              <tbody>
+                <tr><td>1️⃣ الوضوح</td><td>المدخل الرئيس لباقي المعايير</td><td>هل يمكن أن تعطيني مثالاً؟ ماذا تقصد بقولك؟</td></tr>
+                <tr><td>2️⃣ الصحة</td><td>العبارة موثّقة بأدلة</td><td>هل ذلك صحيح؟ من أين جئت بهذه المعلومة؟</td></tr>
+                <tr><td>3️⃣ الدقة</td><td>استيفاء الموضوع حقه بلا زيادة ولا نقص</td><td>هل يمكن أن تكون أكثر تحديداً؟</td></tr>
+                <tr><td>4️⃣ الربط</td><td>العلاقة بين الأسئلة والمشكلة</td><td>ما علاقة هذا بالموضوع؟</td></tr>
+                <tr><td>5️⃣ العمق</td><td>المعالجة تتناسب مع تعقيد المشكلة</td><td>هل تناولت كل الجوانب المعقدة؟</td></tr>
+                <tr><td>6️⃣ الاتساع</td><td>أخذ جميع جوانب المشكلة بعين الاعتبار</td><td>هل هناك وجهات نظر أخرى؟</td></tr>
+                <tr><td>7️⃣ المنطق</td><td>خلوّ التفكير من التناقضات</td><td>هل المقدمات تؤدي لهذه النتيجة بالضرورة؟</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🌟</span> الزاوية الثانية: خصال المفكر النقدي</h3>
+        <div style="margin-bottom:12px; line-height:2;">
+          <span class="key-concept">التأني 🐢</span>
+          <span class="key-concept">حب الاستطلاع 🔍</span>
+          <span class="key-concept">الموضوعية ⚖️</span>
+          <span class="key-concept">المرونة 🌊</span>
+          <span class="key-concept">الاستقلالية 🦅</span>
+          <span class="key-concept">الثقة بالنفس 💪</span>
+          <span class="key-concept">المثابرة ⚡</span>
+          <span class="key-concept">النقد الذاتي 🪞</span>
+          <span class="key-concept">التنظيم 📋</span>
+          <span class="key-concept">الوضوح ✨</span>
+          <span class="key-concept">البعد عن التعصب 🕊️</span>
+          <span class="key-concept">التخطيط 🗓️</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🗺️</span> الزاوية الثالثة: خطوات التفكير النقدي</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            الخطوات الخمس (وفق المنهج العلمي) 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>1) صياغة الأسئلة:</strong> طرح كل الأسئلة الممكنة (لماذا؟ متى؟ كيف؟)</li>
+              <li><strong>2) وضع فرضية:</strong> تصوّر عام محتمل الصواب أو الخطأ</li>
+              <li><strong>3) البحث وجمع المعلومات:</strong> من مصادر موثوقة ومتنوعة</li>
+              <li><strong>4) التحليل واختبار الفرضية:</strong> من جميع الزوايا بتفكير منفتح</li>
+              <li><strong>5) الخروج باستنتاج:</strong> قد يؤكد الفرضية أو ينفيها أو يطلب مزيداً من البحث</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ 3 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل الثالث</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. معيار "الربط" يعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) أن تكون العبارة موثّقة بمصادر</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) العلاقة بين الأسئلة المطروحة وموضوع المشكلة</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) تناول المشكلة من جميع جوانبها</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) خلو التفكير من التناقضات</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. ما المكوّن الذي يبدأ منه التفكير النقدي؟</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) حل التناقض</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) البنية المعرفية</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ج) الشعور بالتناقض (الفجوة بين المعرفة والموقف)</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) المثيرات الخارجية</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٣. صح أم خطأ: الحقائق العلمية الثابتة كغليان الماء تحتاج للتفكير النقدي؟</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) صح — يجب إعادة التفكير في كل شيء</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) خطأ — الحقائق العلمية المتفق عليها ليست محل نقاش نقدي</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <div class="chapter-page" id="page-ch4">
+      <div class="chapter-hero hero-yellow">
+        <span class="hero-emoji">🛠️</span>
+        <h2>الفصل الرابع: مهارات التفكير النقدي</h2>
+        <p>أهم المهارات النقدية وتطبيقاتها الحياتية</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🌟</span> أبرز مهارات التفكير النقدي</h3>
+        <div class="info-box yellow">
+          المهارات النقدية ليست مجرد أفكار نظرية — هي أدوات تستخدمها يومياً في المحادثات، القرارات، والقراءة!
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            المهارات الأساسية مع أمثلة 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>التحليل:</strong> تفكيك المشكلة لعناصرها وفهم العلاقات بينها</li>
+              <li><strong>الاستدلال:</strong> الوصول لنتائج من مقدمات — استنباطي واستقرائي</li>
+              <li><strong>التفسير:</strong> شرح المعنى والتمييز بين ما هو جوهري وهامشي</li>
+              <li><strong>التقييم/التقويم:</strong> الحكم على الحجج بمعايير موضوعية</li>
+              <li><strong>المقارنة:</strong> تحديد أوجه الشبه والاختلاف بدقة</li>
+              <li><strong>الاستنتاج:</strong> الخروج باستنتاجات تتناسب مع الأدلة المتاحة</li>
+              <li><strong>التركيب:</strong> دمج المعلومات لتكوين صورة متكاملة</li>
+              <li><strong>التطبيق:</strong> توظيف المبادئ في مواقف جديدة</li>
+              <li><strong>التحقق:</strong> التثبت من صحة المعلومات قبل الحكم</li>
+              <li><strong>المحاجاة:</strong> بناء حجج منطقية والدفاع عنها</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">💼</span> تطبيقات مهارات التفكير النقدي في الحياة</h3>
+        <div class="grid-2">
+          <div class="info-box pink">🛒 <strong>عند التسوق:</strong><br>هل الإعلان يقول الحقيقة؟ هل السعر مناسب؟</div>
+          <div class="info-box blue">📰 <strong>عند قراءة الأخبار:</strong><br>ما مصدر الخبر؟ هل هناك جهة محركة؟</div>
+          <div class="info-box mint">💬 <strong>في النقاشات:</strong><br>هل الحجج منطقية؟ هل يوجد تحيّز؟</div>
+          <div class="info-box yellow">🎓 <strong>في الدراسة:</strong><br>فهم العلاقات السببية لا مجرد الحفظ</div>
+        </div>
+      </div>
+
+      <!-- QUIZ 4 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل الرابع</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. مهارة "الاستنباط" تعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, true)">أ) ما يصدق على الكل يصدق على الجزء</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) ملاحظة الجزئيات للوصول لتعميمات</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) تقييم الحجج بموضوعية</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) تفكيك المشكلة لعناصرها</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. أيّ المهارات تُعدّ الأبرز في المواقف العملية وفضّ النزاعات؟</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) التحليل</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) المحاجاة</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) المقارنة</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التفسير</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <div class="chapter-page" id="page-ch5">
+      <div class="chapter-hero hero-lavender">
+        <span class="hero-emoji">🔍</span>
+        <h2>الفصل الخامس: الحل النقدي للمشكلات - أسسه وتنمية مهاراته</h2>
+        <p>المكونات الثلاثة · المراحل السبع · أساليب التنمية</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🧩</span> مكونات الحل النقدي للمشكلات (3 مكونات)</h3>
+        <div class="info-box lavender" style="margin-bottom:14px;">
+          <strong>المكوّن الأول 📊 — فهم المشكلة:</strong> جمع المعلومات وتحليلها لتحديد المشكلة وصياغتها<br>
+          ← تنشط: عمليات التفكير التحليلي
+        </div>
+        <div class="info-box blue" style="margin-bottom:14px;">
+          <strong>المكوّن الثاني 💡 — توليد الأفكار والحلول:</strong> إنتاج حلول منطقية أو إبداعية<br>
+          ← تنشط: عمليات التفكير الإنتاجي التوليدي
+        </div>
+        <div class="info-box mint">
+          <strong>المكوّن الثالث ✅ — تقييم الحلول والتخطيط:</strong> اختيار أفضل الحلول ووضع خطة تنفيذ<br>
+          ← تنشط: عمليات التفكير النقدي
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📋</span> مراحل الحل النقدي للمشكلات (7 مراحل)</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            المراحل السبع خطوة بخطوة 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>1) إدراك وجود المشكلة</strong> — إدراك الفجوة بين الهدف والواقع</li>
+              <li><strong>2) تحديد أو تعريف المشكلة</strong> — صياغتها بدقة</li>
+              <li><strong>3) جمع البيانات والمعلومات</strong> — من مصادر موثوقة ومتنوعة</li>
+              <li><strong>4) اقتراح الحلول المنطقية الممكنة</strong> — وضع فروض محتملة</li>
+              <li><strong>5) تقويم الحلول أو الفروض</strong> — تقييم كل حل</li>
+              <li><strong>6) التحقق من كفاءة الحلول واختيار الأنسب</strong> — اختبار الفروض</li>
+              <li><strong>7) التخطيط لتنفيذ الحل</strong> — وضع خطة عملية</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">⚖️</span> الحل النقدي مقابل الحل الإبداعي</h3>
+        <table class="compare-table">
+          <thead><tr><th>الجانب</th><th>الحل النقدي 🔵</th><th>الحل الإبداعي 🟡</th></tr></thead>
+          <tbody>
+            <tr><td>نوع المشكلة</td><td>تقليدية معتادة</td><td>غير معتادة وجديدة</td></tr>
+            <tr><td>الحل المطلوب</td><td>منطقي صحيح</td><td>جديد وغير مألوف</td></tr>
+            <tr><td>مرحلة التقييم</td><td>التفكير النقدي</td><td>التفكير النقدي أيضاً</td></tr>
+          </tbody>
+        </table>
+        <div class="callout tip" style="margin-top:14px;">
+          الإبداع بدون نقد = "سرطان في الأفكار" (كما قال بارنز). الإبداع الحقيقي يوازن بين الخيال والتقييم!
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🧰</span> أساليب تنمية مهارات الحل النقدي</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            أسلوب البحث العشوائي المنظم (وليامز) 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            تقسيم المشكلة لفئات كبرى ثم التفكير في عناصر كل فئة مستقلة. مثال: لتذكر الولايات الأمريكية → قسّمها: شمالية، جنوبية، شرقية، غربية، ثم اعمل عليها كلاً على حدة.
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            أسلوب أدوات الاستفهام 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            تحليل المشكلة بالإجابة على أسئلة محددة مسبقاً: من الأطراف؟ متى بدأت؟ كيف تطورت؟ ما أبعادها؟ لماذا حلّها ضروري؟ من يستطيع المساعدة؟
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            المصفوفة المورفولوجية 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            تحليل المشكلة لأبعادها ثم كل بعد لمتغيراته، وإنتاج توافيق وتبادلات بين هذه المتغيرات. أداة ممتازة لتوليد أفكار متعددة بسرعة.
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ 5 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل الخامس</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. أيّ أنواع التفكير تنشط في مرحلة تقييم الحلول؟</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) التفكير الإبداعي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) التفكير التحليلي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ج) التفكير النقدي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التفكير الحدسي</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. كم عدد مراحل الحل النقدي للمشكلات؟</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) 5 مراحل</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) 7 مراحل</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) 4 مراحل</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) 3 مراحل</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٣. الحل الإبداعي يُستخدم عندما...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) تكون المشكلة تقليدية ومعتادة</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) تكون المشكلة غير معتادة وتتطلب حلاً جديداً</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) عندما نحتاج المنطق البحت</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) عندما تكون الأدلة كافية</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 6 -->
+    <div class="chapter-page" id="page-ch6">
+      <div class="chapter-hero hero-coral">
+        <span class="hero-emoji">📖</span>
+        <h2>الفصل السادس: التفكير النقدي والقراءة والتحليل النقدي</h2>
+        <p>القراءة النقدية · مهاراتها · التحليل النقدي · الفرق بينهما</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📚</span> الموضوع الأول: القراءة النقدية</h3>
+        <div class="callout definition">
+          القراءة النقدية: شكل من أشكال القراءة يستهدف تنمية مهارات التفاعل الواعي مع النص، وبناء مواقف نقدية، والقدرة على التمييز وتحديد أوجه الشبه والاختلاف والعلاقة بين الأسباب والنتائج.
+        </div>
+
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            مهارات القارئ النقدي 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li>فهم المقروء والسياق العام للنص</li>
+              <li>استنتاج الأفكار الرئيسية والفرعية</li>
+              <li>الاستدلال من النص لتأييد رأيه</li>
+              <li>كشف تحيّز الكاتب أو موضوعيته</li>
+              <li>التمييز بين الحقائق والآراء</li>
+              <li>الربط بين أجزاء النص</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            طرق تنمية القراءة النقدية (6 طرق) 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>استراتيجية التساؤل الذاتي:</strong> أسئلة يطرحها القارئ على نفسه عن المضامين</li>
+              <li><strong>الخريطة الدلالية:</strong> رسم تخطيطي يوضح العلاقة بين الأفكار</li>
+              <li><strong>العصف الذهني:</strong> طرح أفكار بلا قيود ثم تقييمها</li>
+              <li><strong>النموذج التوليدي:</strong> النقاش الجماعي وتبادل الأفكار</li>
+              <li><strong>التصور الذهني:</strong> رسم صور للأفكار من خلال الخبرة الشخصية</li>
+              <li><strong>التفكير السابر:</strong> الوصول للاستدلالات عبر المالحظة الدقيقة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🔬</span> الموضوع الثاني: التحليل النقدي</h3>
+        <div class="callout definition">
+          التحليل النقدي: النظر في عمل علمي أو أدبي أو فني من خلال معايير محددة تحدد قيمته من حيث الشكل والمضمون والفاعلية.
+        </div>
+        <div class="info-box coral">
+          <strong>الفرق بين التحليل النقدي والكتابة الوصفية:</strong><br>
+          🔵 الوصفية: إعادة صياغة الموضوع (من الكاتب؟ ما النتائج؟)<br>
+          🟣 التحليل النقدي: تقييم العمل + نقاط قوة/ضعف + رأي المحلل + الأدلة
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            عناصر التحليل النقدي الثلاثة 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li><strong>1. الشكل:</strong> هل العمل منظم؟ يتكون من مقدمة + متن + خاتمة؟</li>
+              <li><strong>2. المضمون:</strong> هل الكاتب التزم بما وعد به في المقدمة؟ هل ناقش كل الجوانب؟</li>
+              <li><strong>3. فاعلية العمل:</strong> هل أضاف جديداً للمجال؟ هل استند لمصادر موثوقة؟ هل حقق هدفه؟</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ 6 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل السادس</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. الكتابة الوصفية تختلف عن التحليل النقدي لأنها...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, true)">أ) تكتفي بإعادة صياغة الموضوع دون تقييم</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) تتضمن رأي المحلل ونقاط القوة والضعف</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) تقيّم الشكل والمضمون والفاعلية</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) تستند لأدلة خارجية</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. استراتيجية الخريطة الدلالية تعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) طرح أسئلة على النفس عن النص</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) التعبير عن النص برسم تخطيطي يوضح العلاقات بين الأفكار</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) طرح أفكار بلا قيود</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التصور الذهني للنص</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 7 -->
+    <div class="chapter-page" id="page-ch7">
+      <div class="chapter-hero hero-teal">
+        <span class="hero-emoji">🎭</span>
+        <h2>الفصل السابع: التفكير النقدي ومواجهة الأساليب الخطابية والدعائية</h2>
+        <p>المغالطات · عقبات التفكير النقدي · الدعاية والإعلام</p>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">🚫</span> الموضوع الأول: المغالطات المنطقية</h3>
+        <div class="callout definition">
+          المغالطة (Fallacy): حجة تبدو صحيحة مع أنها في الواقع ليست كذلك — صورة غير صحيحة لحجة ما تبدو مقبولة.
+        </div>
+        <div class="info-box yellow">
+          <strong>المغالطة ≠ الكذب:</strong> الكذب خلاف الواقع. المغالطة خلل في الانتقال من مقدمات لنتيجة.<br>
+          <strong>المغالطة ≠ الخطأ:</strong> الأخطاء تأتي بغير عمد، المغالطات استخدام مقصود.
+        </div>
+
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            نوعا المغالطات الرئيسيان 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="grid-2">
+              <div class="info-box blue">
+                <strong>المغالطات الصورية:</strong><br>
+                أخطاء منطقية في بنية الحجة نفسها. شائعة عند من لم يدرسوا المنطق كفاية.
+              </div>
+              <div class="info-box pink">
+                <strong>المغالطات غير الصورية:</strong><br>
+                الأكثر انتشاراً في حياتنا. لا تظهر في الصورة المنطقية لكنها في المضمون والسياق.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;"><span class="icon">⚠️</span> أبرز المغالطات في حياتنا</h3>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            مغالطة اعتقاد الأغلبية 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            استنتاج أن قضية ما صادقة لأن الأغلبية تعتقد بها.<br>
+            <em>مثال: "بالطبع يجب تشديد مكافحة جريمة انتحال الشخصية، فهو أمر يؤمن به غالبية العقلاء!"</em><br>
+            ❌ خطأ لأن: اعتقاد الأغلبية لا يعني صحة القضية! (تذكر: كان أغلبية الناس يعتقدون أن الأرض مسطحة!)
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            مغالطة التطبيق الشائع 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            "الجميع يفعله" = مبرر للفعل. ❌ خطأ لأن الانتشار لا يعني القبول الأخلاقي أو العقلاني.
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            مغالطة الحجة الشخصية (التجريح الشخصي) 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            مهاجمة الشخص بدلاً من نقد حجته. ❌ مثال: "نظرية فلان باطلة لأنه أُدخل مصحة عقلية!" — صفة الشخص لا تحدد صحة الحجة!
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            مغالطة "أنت أيضاً" (Tu quoque) 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            رفض حجة شخص لأنه هو نفسه لا يتبعها. ❌ مثال: "أبي يقول لا أتحدث في الهاتف أثناء القيادة لكنه يفعله — إذن لا بأس!" غير منطقي لأن صحة النصيحة لا تتوقف على التزام قائلها.
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            مغالطة الاحتكام للسلطة 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            نقل سلطة شخص من مجاله لمجال آخر. ❌ مثال: الاستشهاد بمحمد صلاح في اختيار المشروبات الغازية — إتقانه الكرة لا يجعله خبيراً في المشروبات!
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="icon">📺</span> الموضوع الثاني: التفكير النقدي والإعلام والدعاية</h3>
+        <div class="callout warning">
+          وسائل الإعلام يمكنها خداع الجماهير وتزييف وعيها الجمعي! لا مهرب من تأثيرها إلا بالتفكير النقدي.
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            أسئلة تطرحها على نفسك أمام كل رسالة إعلامية 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li>لماذا يُعرض هذا الخبر الآن؟</li>
+              <li>هل القضية مهمة أم يُخفى بها قضايا أهم؟</li>
+              <li>من أنتج هذه الرسالة الإعلامية؟</li>
+              <li>ما انتماؤه الفكري والأيديولوجي؟</li>
+              <li>هل المصدر موثوق؟</li>
+              <li>هل هناك مصالح خفية وراء هذا الخبر؟</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            عقبات التفكير النقدي 👆 اكشف
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="cute-list">
+              <li>التحيز والأهواء الشخصية</li>
+              <li>الإذعان للسلطة بدون تمحيص</li>
+              <li>التفكير الخرافي والعاطفي</li>
+              <li>الأحكام المسبقة والصور النمطية</li>
+              <li>الخوف من التغيير والتجديد</li>
+              <li>التسرع في الحكم دون جمع الأدلة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ 7 -->
+      <div class="quiz-wrap">
+        <h4>🎯 اختبر نفسك - الفصل السابع</h4>
+
+        <div class="quiz-question">
+          <div class="q-text">١. مغالطة "الحجة الشخصية" تعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) استخدام الأرقام والإحصاءات لدعم الرأي</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) مهاجمة شخصية القائل بدلاً من نقد حجته</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) الاحتجاج بأن الجميع يفعل الفعل</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) الاستناد إلى رأي الأغلبية</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٢. ما الفرق بين المغالطة والكذب؟</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) لا فرق بينهما</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ب) الكذب أخطر من المغالطة دائماً</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ج) الكذب خلاف الواقع، والمغالطة خلل في الانتقال من المقدمات للنتيجة</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) المغالطة خلاف الواقع، والكذب خلل في الاستدلال</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٣. مغالطة الاحتكام للسلطة تنشأ من...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) رفض كل الآراء الرسمية</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) نقل سلطة شخص من مجاله لمجال آخر خارج اختصاصه</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) الاستشهاد بآراء الخبراء في مجالهم</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) الاستناد للإحصاءات الموثوقة</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="quiz-question">
+          <div class="q-text">٤. "أنت أيضاً" (Tu quoque) تعني...</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">أ) أن الجميع يفعل نفس الشيء</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">ب) رفض نصيحة شخص لأنه هو لا يطبقها</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">ج) الهجوم الشخصي على المتحدث</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">د) التشكيك في صحة الأرقام</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</main>
+
+<!-- Float button -->
+<button class="float-btn" onclick="scrollToTop()" title="للأعلى">↑</button>
+
+<script>
+// Navigation
+let currentPage = 'home';
+let visitedPages = new Set(['home']);
+const pages = ['home','ch1','ch2','ch3','ch4','ch5','ch6','ch7'];
+
+function showPage(id) {
+  document.querySelectorAll('.chapter-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const page = document.getElementById('page-' + id);
+  if (page) { page.classList.add('active'); }
+
+  // Activate nav item
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+      n.classList.add('active');
+    }
+  });
+
+  currentPage = id;
+  visitedPages.add(id);
+  updateProgress();
+  updateTopbar(id);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Close all accordions when changing page
+  document.querySelectorAll('.accordion-content').forEach(ac => ac.classList.remove('open'));
+  document.querySelectorAll('.accordion-trigger').forEach(at => at.classList.remove('open'));
+
+  return false;
+}
+
+function updateTopbar(id) {
+  const titles = {
+    home: '🧠 التفكير النقدي - خطة الإنقاذ',
+    ch1: '📌 الفصل الأول: التعريف والتوجهات',
+    ch2: '🌊 الفصل الثاني: صور التفكير الإنساني',
+    ch3: '⭐ الفصل الثالث: الأهمية والمتطلبات',
+    ch4: '🛠️ الفصل الرابع: مهارات التفكير النقدي',
+    ch5: '🔍 الفصل الخامس: الحل النقدي للمشكلات',
+    ch6: '📖 الفصل السادس: القراءة والتحليل النقدي',
+    ch7: '🎭 الفصل السابع: المغالطات والإعلام'
+  };
+  const indicators = {
+    home: 'الرئيسية',
+    ch1: 'الباب الأول · ف١',
+    ch2: 'الباب الأول · ف٢',
+    ch3: 'الباب الأول · ف٣',
+    ch4: 'الباب الثاني · ف٤',
+    ch5: 'الباب الثاني · ف٥',
+    ch6: 'الباب الثالث · ف٦',
+    ch7: 'الباب الثالث · ف٧'
+  };
+  document.getElementById('topbar-title').textContent = titles[id] || '';
+  document.getElementById('chapter-indicator').textContent = indicators[id] || '';
+}
+
+function updateProgress() {
+  const count = visitedPages.size;
+  const total = pages.length;
+  const pct = Math.round((count / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = 'تقدمك: ' + count + '/' + total + ' فصول (' + pct + '%)';
+}
+
+// Accordion
+function toggleAcc(btn) {
+  const content = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+
+  // Close siblings in same parent
+  const parent = btn.closest('.section-card') || document.body;
+  parent.querySelectorAll('.accordion-trigger.open').forEach(b => {
+    if (b !== btn) {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    }
+  });
+
+  if (isOpen) {
+    btn.classList.remove('open');
+    content.classList.remove('open');
+  } else {
+    btn.classList.add('open');
+    content.classList.add('open');
+  }
+}
+
+// Quiz
+let correctCount = 0;
+let totalAnswered = 0;
+
+function checkAnswer(btn, isCorrect) {
+  const questionDiv = btn.closest('.quiz-question');
+  const options = questionDiv.querySelectorAll('.quiz-option');
+  const feedback = questionDiv.querySelector('.feedback-msg');
+
+  // Disable all options
+  options.forEach(o => o.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    feedback.textContent = '🎉 رائع! إجابة صحيحة تماماً! ✨';
+    feedback.className = 'feedback-msg correct';
+    correctCount++;
+  } else {
+    btn.classList.add('wrong');
+    // Show correct answer
+    options.forEach(o => {
+      if (o.getAttribute('onclick').includes('true')) {
+        o.classList.add('correct');
+      }
+    });
+    feedback.textContent = '💪 لا بأس! راجع المحتوى مرة أخرى وستتقنه! 📚';
+    feedback.className = 'feedback-msg wrong';
+  }
+  totalAnswered++;
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Init
+showPage('home');
+</script>
+</body>
+</html>
